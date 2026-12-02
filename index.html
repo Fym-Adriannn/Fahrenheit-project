@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Quiet Feed — an original Fahrenheit 451-inspired project about censorship, conformity, and independent thought.">
+<title>The Quiet Feed | A Fahrenheit 451 Project</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--ink:#f4f0e8;--muted:#b7b2a8;--red:#f05b43;--gold:#e6b65c;--line:#353840;--green:#a9c8a1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit}.wrap{width:min(1100px,91%);margin:auto}.topbar{position:sticky;top:0;z-index:5;background:#101114ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;font-family:Arial,sans-serif}.brand{font-weight:800;letter-spacing:.12em;font-size:.83rem;color:var(--gold)}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:.83rem}.navlinks a:hover{color:var(--ink)}
+.hero{min-height:78vh;display:grid;align-items:center;padding:80px 0 70px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:after{content:"451";position:absolute;right:-.04em;bottom:-.35em;font:bold clamp(14rem,38vw,34rem)/1 Arial,sans-serif;color:#ffffff08;pointer-events:none}
+.kicker{font:700 .75rem Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{font:900 clamp(3.6rem,10vw,8.5rem)/.88 Arial,sans-serif;letter-spacing:-.075em;margin:20px 0 26px;max-width:850px}
+h1 span{color:var(--red)}.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:650px;color:#d5d0c7}
+.cta{display:inline-block;margin-top:22px;padding:12px 18px;background:var(--red);color:#111;text-decoration:none;font:800 .8rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+section{padding:76px 0;border-bottom:1px solid var(--line)}.eyebrow{font:700 .72rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h2{font:800 clamp(2rem,5vw,3.5rem)/1.05 Arial,sans-serif;letter-spacing:-.045em;margin:10px 0 20px}
+.lead{max-width:760px;color:#d4d0c8;font-size:1.12rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:5px}
+.card h3{font:800 1.05rem Arial,sans-serif;margin:0 0 10px;color:var(--gold)}
+.card p{margin:0;color:#d0ccc4}.tag{display:inline-block;font:700 .68rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.story{background:linear-gradient(135deg,#1b1c20,#141519);border-left:4px solid var(--red);padding:clamp(22px,5vw,46px);margin-top:26px}
+.story p{font-size:1.08rem;color:#e0dcd4}.story p:first-child{margin-top:0}.story p:last-child{margin-bottom:0}
+.choicebox{background:var(--panel);border:1px solid var(--line);padding:24px;margin-top:24px}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--ink);padding:12px 16px;font:700 .8rem Arial,sans-serif;letter-spacing:.05em}
+button:hover,button:focus{background:var(--gold);color:#111}
+#choiceResult{min-height:58px;color:var(--green);padding-top:8px}
+.quote{font-size:1.35rem;line-height:1.35;color:var(--ink);border-left:3px solid var(--gold);padding:8px 0 8px 20px;margin:20px 0}
+.source{color:var(--muted);font: .82rem Arial,sans-serif}
+.reflection{counter-reset:q}.question{padding:18px 0;border-bottom:1px solid var(--line)}.question h3{font:700 1rem Arial,sans-serif;margin:0 0 8px;color:var(--gold)}.question p{margin:0;color:#d2cec6}
+footer{padding:36px 0 55px;color:var(--muted);font: .8rem Arial,sans-serif}
+.note{font-size:.88rem;color:var(--muted);border:1px dashed #65636a;padding:14px;margin-top:18px}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{min-height:70vh;padding:65px 0}.navlinks{gap:12px}.navlinks a{font-size:.75rem}}
+@media print{.topbar,.cta,.choices{display:none}.hero{min-height:auto}body{background:white;color:#111}.card,.story{background:white;color:#111;border:1px solid #999}.card p,.lead,.story p,.question p{color:#222}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <div class="brand">THE QUIET FEED / 451</div>
+  <nav class="navlinks" aria-label="Main navigation">
+    <a href="#message">Message</a><a href="#story">Creative piece</a><a href="#connections">Novel links</a><a href="#evidence">Evidence</a><a href="#reflection">Reflection</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="kicker">An original response to Ray Bradbury's Fahrenheit 451</div>
+  <h1>THE QUIET<br><span>FEED.</span></h1>
+  <p>A society does not have to burn every book to silence people. Sometimes it only has to keep them entertained, comfortable, and too distracted to ask questions.</p>
+  <a class="cta" href="#story">Enter the story ↓</a>
+ </div>
+</section>
+<section id="message"><div class="wrap">
+ <div class="eyebrow">01 / Central idea</div><h2>Comfort can become control.</h2>
+ <p class="lead">The Quiet Feed imagines a near-future city where a personalized screen supplies every headline, opinion, and memory. The system rarely needs force: it makes disagreement feel exhausting and curiosity feel unnecessary. The warning is that when people stop questioning what they are told, they can lose knowledge, identity, and real relationships.</p>
+ <div class="grid">
+  <article class="card"><span class="tag">Theme</span><h3>Censorship & conformity</h3><p>People accept one approved version of reality because challenging it is discouraged. A quiet society is not automatically a free society.</p></article>
+  <article class="card"><span class="tag">Modern connection</span><h3>Algorithmic bubbles</h3><p>Feeds can repeatedly show people familiar opinions. If users never seek other viewpoints, their understanding of the world can become narrow.</p></article>
+ </div>
+</div></section>
+<section id="story"><div class="wrap">
+ <div class="eyebrow">02 / Original creative work</div><h2>Dispatch from District 9</h2>
+ <p class="lead">A short fictional story told through a citizen's private message. The glowing Feed represents the parlor walls in Bradbury's novel; a hidden paper page represents independent thought.</p>
+ <div class="story">
+  <p><strong>DAY 184 — PRIVATE RECORD / DO NOT UPLOAD</strong></p>
+  <p>At 7:00 every morning, the Feed chose my mood. At 7:05, it chose my news. By 7:10, it had reminded me that everyone in District 9 agreed that questions only made life harder.</p>
+  <p>My mother kept the wall-screen turned up during breakfast. She called the voices on it her friends. I tried telling her that a screen could not know her the way a person could, but she tapped the volume higher.</p>
+  <p>Yesterday, I met an old neighbor named Mara in the stairwell. She asked what I thought about the history lesson the Feed had delivered. I repeated its exact words. She looked disappointed, then handed me a folded page from a book she had hidden years ago.</p>
+  <p>“Read it slowly,” she said. “Decide what you think before someone decides for you.”</p>
+  <p>I read the page twice. It did not give me an answer. It gave me something more uncomfortable: a question of my own.</p>
+  <p>Tonight, the Feed announced that District 9 had never been happier. I looked around our silent apartment and understood that the announcement was not proof. Tomorrow, I will ask my mother what she remembers from before the screens. I do not know if she will answer. For the first time, I know I can ask.</p>
+  <p><strong>END RECORD.</strong></p>
+ </div>
+ <div class="choicebox">
+  <span class="tag">Audience interaction</span>
+  <h3 style="font:800 1.2rem Arial,sans-serif;margin:0">What would you do in District 9?</h3>
+  <p>Choose a response. Notice how each choice changes the kind of society people create.</p>
+  <div class="choices">
+   <button type="button" onclick="choose('question')">Ask questions</button>
+   <button type="button" onclick="choose('scroll')">Keep scrolling</button>
+  </div>
+  <div id="choiceResult" aria-live="polite">Your decision will appear here.</div>
+ </div>
+</div></section>
+<section id="connections"><div class="wrap">
+ <div class="eyebrow">03 / Connections to Fahrenheit 451</div><h2>Bradbury's warning, reimagined.</h2>
+ <div class="grid">
+  <article class="card"><h3>Guy Montag</h3><p>Like Montag, the narrator begins by repeating the society's accepted ideas, then discovers the value of thinking independently. Montag's change inspires the narrator's decision to question the Feed.</p></article>
+  <article class="card"><h3>Clarisse McClellan</h3><p>Clarisse asks Montag simple but powerful questions and notices details others ignore. Mara serves a similar role: she encourages the narrator to slow down and form an original thought.</p></article>
+  <article class="card"><h3>Mildred & the parlor walls</h3><p>Mildred is absorbed in the parlor programs and treats the screen characters like family. The narrator's mother has a similar dependence on the Feed, showing how entertainment can replace meaningful connection.</p></article>
+  <article class="card"><h3>Books, fire & the hidden page</h3><p>In the novel, books hold ideas that the government wants to control. The hidden page in this story symbolizes knowledge and the courage to think. It is small, but it opens a door to a larger world.</p></article>
+ </div>
+ <div class="note"><strong>Conflict and setting:</strong> The narrator's internal conflict is whether to accept comfort or risk questioning the system. The controlled city and always-on screens echo Bradbury's dystopian setting and technology-filled homes.</div>
+</div></section>
+<section id="evidence"><div class="wrap">
+ <div class="eyebrow">04 / Text evidence & analysis</div><h2>Words that shape the project.</h2>
+ <div class="quote">“A book is a loaded gun in the house next door.”</div>
+ <p class="source">Ray Bradbury, Fahrenheit 451 — add the page number from your class edition.</p>
+ <p class="lead">Beatty compares a book to a weapon because ideas can challenge the beliefs that keep society in control. This influenced the hidden page in my story: knowledge is treated as dangerous by the authorities, even though reading helps the narrator think independently.</p>
+ <div class="quote">“It was a pleasure to burn.”</div>
+ <p class="source">Ray Bradbury, Fahrenheit 451 — add the page number from your class edition.</p>
+ <p class="lead">The opening shows how completely Montag has accepted his society's values. I mirrored that idea by beginning with a narrator who follows the Feed's routine without questioning it. The narrator's change makes the story's message clear: people can learn to challenge what once seemed normal.</p>
+ <div class="note"><strong>Before submitting:</strong> Page numbers vary by edition. Find each quotation in your own copy and fill in the correct page number. Keep the quotations only if they match your book exactly.</div>
+</div></section>
+<section id="reflection"><div class="wrap">
+ <div class="eyebrow">05 / Written reflection</div><h2>Why this story matters.</h2>
+ <div class="reflection">
+  <div class="question"><h3>1. What central theme or warning does your project explore?</h3><p>My project explores censorship, conformity, and the danger of giving up independent thought. It warns that people can lose freedom when they accept information without questioning it.</p></div>
+  <div class="question"><h3>2. How did you use characters, setting, conflict, or symbolism?</h3><p>I used a screen-controlled city to echo Bradbury's setting. Mara is like Clarisse because she encourages curiosity, while the narrator's mother resembles Mildred because she depends on entertainment. The hidden page symbolizes knowledge, and the narrator's choice creates the central conflict.</p></div>
+  <div class="question"><h3>3. Which pieces of text evidence influenced your creative decisions?</h3><p>Beatty's comparison of a book to a loaded gun influenced the hidden page because books contain ideas that can challenge authority. The opening line about the pleasure of burning influenced my narrator's starting point: someone who accepts the system before beginning to question it.</p></div>
+  <div class="question"><h3>4. How does your project connect Bradbury's society to issues today?</h3><p>The story connects to the way digital feeds can shape what people see and repeat. Technology can be useful, but relying on one source or avoiding different viewpoints can make it harder to think critically and understand others.</p></div>
+  <div class="question"><h3>5. What do you want your audience to think about?</h3><p>I want the audience to ask whether they are forming their own opinions or simply repeating what they hear. I also want them to consider whether constant entertainment is replacing real conversations and meaningful relationships.</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">THE QUIET FEED · An original student creative response inspired by <em>Fahrenheit 451</em> by Ray Bradbury.<br>Created for literary analysis, discussion, and classroom presentation.</div></footer>
+<script>
+function choose(choice){
+ const box=document.getElementById('choiceResult');
+ if(choice==='question'){
+  box.textContent='You may feel uncomfortable, but questions create the possibility of change. Like Montag, you begin to think beyond the rules you were given.';
+ }else{
+  box.textContent='The Feed stays in control because nothing challenges it. Comfort remains, but people lose chances to discover new ideas and understand one another.';
+ }
+}
+</script>
+</body></html>
